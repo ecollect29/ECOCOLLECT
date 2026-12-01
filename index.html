@@ -1,0 +1,198 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOCOLLECT | E-Waste Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">♻ ECOCOLLECT</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#waste">E-Waste</a>
+        <a href="#booking">Book Pickup</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Your E-waste,Our Responsibility.<br><span></span></h1>
+        <p>
+            Collecting E-waste for a cleaner Environment.
+        </p>
+        <a href="#booking" class="btn">Book Your Pickup</a>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <h2>About ECOCOLLECT</h2>
+    <p>
+        ECOCOLLECT is an innovative e-waste management
+        platform that helps people dispose of their
+        electronic waste safely. We provide doorstep
+        collection services and encourage recycling
+        to protect our environment.
+    </p>
+</section>
+
+<section id="waste" class="waste">
+    <h2>What We Collect</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">📱</div>
+            <h3>Mobile Phones</h3>
+            <p>Old and damaged smartphones.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>Laptops</h3>
+            <p>Old laptops and computers.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔋</div>
+            <h3>Batteries</h3>
+            <p>Used electronic batteries.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📺</div>
+            <h3>Televisions</h3>
+            <p>Old and unused televisions.</p>
+        </div>
+    </div>
+</section>
+
+<section id="booking" class="booking">
+    <h2>Book Your Doorstep Pickup</h2>
+    <p>Schedule your e-waste collection easily!</p>
+
+    <form id="bookingForm">
+        <input type="text" id="name"
+            placeholder="Enter Your Name" required>
+
+        <input type="tel" id="phone"
+            placeholder="Mobile Number" required>
+
+        <input type="email" id="email"
+            placeholder="Email Address" required>
+
+        <select id="wasteType" required>
+            <option value="">Select E-Waste Type</option>
+            <option>Mobile Phone</option>
+            <option>Laptop</option>
+            <option>Computer</option>
+            <option>Battery</option>
+            <option>Television</option>
+            <option>Other Electronics</option>
+        </select>
+
+        <input type="number" id="quantity"
+            placeholder="Quantity" min="1" required>
+
+<div class="upload-section">
+    <h2>Upload E-Waste Image</h2>
+
+    <form id="imageForm">
+        <label for="ewasteImage">
+            Select Your E-Waste Image
+        </label>
+
+        <input
+            type="file"
+            id="ewasteImage"
+            accept=".jpg,.jpeg,image/jpeg"
+            required
+        >
+
+        <p>Only JPEG images allowed. Maximum size: 2MB.</p>
+
+        <img id="preview"
+             style="display:none; width:250px; margin:15px;">
+
+        <button type="submit">Upload Image</button>
+    </form>
+
+    <p id="uploadMessage"></p>
+</div>
+
+<script>
+const imageInput = document.getElementById("ewasteImage");
+const preview = document.getElementById("preview");
+const uploadMessage = document.getElementById("uploadMessage");
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    preview.style.display = "none";
+    uploadMessage.textContent = "";
+
+    if (!file) return;
+
+    if (file.type !== "image/jpeg") {
+        uploadMessage.textContent =
+            "Please select a JPEG image only!";
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        uploadMessage.textContent =
+            "Image size must be below 2MB!";
+        this.value = "";
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+
+    uploadMessage.textContent =
+        "Image selected successfully!";
+});
+
+document.getElementById("imageForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (!imageInput.files.length) return;
+
+    uploadMessage.textContent =
+        "Image validated successfully!";
+});
+</script>
+
+        <input type="date" id="date" required>
+
+        <textarea id="address"
+            placeholder="Enter Your Full Address"
+            required></textarea>
+
+        <button type="submit">Submit Pickup Request</button>
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: ecollect29@gmail.com</p>
+    <p>Service: Doorstep E-Waste Collection</p>
+    <p>Let's make our planet greener!</p>
+</section>
+
+<footer>
+    <p>© 2026 ECOCOLLECT | E-Waste Management Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
